@@ -1,0 +1,94 @@
+// SASS/SCSS 示例文件 - 用于测试预处理功能
+
+// 变量定义
+$primary-color: #3498db;
+$secondary-color: #2ecc71;
+$font-size-base: 16px;
+$spacing: 20px;
+
+// Mixin 定义
+@mixin responsive {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+
+@mixin center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// 嵌套规则
+.nav {
+  background: $primary-color;
+  padding: $spacing;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      a {
+        color: white;
+        text-decoration: none;
+        font-size: $font-size-base;
+
+        &:hover {
+          color: $secondary-color;
+        }
+      }
+    }
+  }
+}
+
+// 使用 mixin
+.button {
+  @include center;
+  padding: 10px 20px;
+  background: $primary-color;
+
+  &.primary {
+    background: $primary-color;
+  }
+
+  &.secondary {
+    background: $secondary-color;
+  }
+}
+
+// 更多嵌套
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $spacing;
+
+  .header {
+    padding: $spacing 0;
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+  }
+
+  .content {
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: $spacing;
+
+      .card-title {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+
+      .card-body {
+        p {
+          margin-bottom: 10px;
+        }
+      }
+    }
+  }
+}

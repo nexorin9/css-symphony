@@ -1,0 +1,56 @@
+/* Simple CSS - 深度 0-2 */
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.nav {
+  display: flex;
+}
+
+.nav-item {
+  padding: 10px;
+}
+
+.button {
+  cursor: pointer;
+}
+
+#header {
+  background-color: #333;
+}
+
+#footer {
+  text-align: center;
+}
+
+.container {
+  width: 100%;
+}
+
+.content {
+  padding: 20px;
+}
+
+.sidebar {
+  float: left;
+  width: 25%;
+}
+
+.main {
+  float: right;
+  width: 75%;
+}
+
+.title {
+  font-size: 24px;
+}
+
+.menu {
+  list-style: none;
+}
+
+.item {
+  margin: 5px 0;
+}

@@ -1,0 +1,62 @@
+/* Complex CSS - 深度 3+ */
+
+#main-container {
+  width: 100%;
+}
+
+#main-container .sidebar {
+  float: left;
+  width: 25%;
+}
+
+#main-container .sidebar .nav-menu {
+  list-style: none;
+}
+
+#main-container .sidebar .nav-menu li {
+  margin: 5px 0;
+}
+
+#main-container .sidebar .nav-menu li a {
+  text-decoration: none;
+  color: #333;
+}
+
+#main-container .sidebar .nav-menu li a:hover {
+  color: #007bff;
+}
+
+#main-container .content-area {
+  float: right;
+  width: 75%;
+}
+
+#main-container .content-area .article {
+  margin-bottom: 20px;
+}
+
+#main-container .content-area .article .title {
+  font-size: 24px;
+  color: #000;
+}
+
+#main-container .content-area .article .title a {
+  color: inherit;
+}
+
+#main-container .content-area .article .meta {
+  font-size: 14px;
+  color: #666;
+}
+
+#main-container .content-area .article .body {
+  line-height: 1.6;
+}
+
+#main-container .content-area .article .body p {
+  margin-bottom: 15px;
+}
+
+#main-container .content-area .article .body p img {
+  max-width: 100%;
+}

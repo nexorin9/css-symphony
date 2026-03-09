@@ -1,0 +1,20 @@
+$primary-color: #3498db;
+$secondary-color: #2ecc71;
+
+.container {
+  color: $primary-color;
+
+  .nav {
+    padding: 10px;
+
+    ul {
+      margin: 0;
+      padding: 0;
+    }
+  }
+}
+
+.btn {
+  background: $secondary-color;
+  color: white;
+}

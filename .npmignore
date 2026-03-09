@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Test files
+ coverage/
+*.test.js
+__tests__/
+*.test.*
+
+# Example files (for demo purposes only)
+examples/
+index.html
+
+# Development files
+.eslintrc.json
+jest.config.js
+test-mapper.js
+test-parser.js
+
+# IDE files
+.idea/
+.vscode/
+
+# Git files
+.git/
+.gitignore
+.gitattributes
+
+# Documentation (package README is enough)
+README.md
+CLAUDE.md
+
+# Build artifacts (if any)
+dist/
+build/
+
+# Environment files
+.env
+.env.*
+
+# workflows/ directory (CI config is not needed in npm package)
+.github/

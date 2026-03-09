@@ -1,0 +1,59 @@
+{
+  "name": "css-symphony",
+  "version": "0.1.0",
+  "description": "将 CSS 选择器的嵌套深度转化为音乐节奏，让网页演奏自己",
+  "main": "src/cli.js",
+  "bin": {
+    "css-symphony": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "jest --testPathPattern=src",
+    "test:watch": "jest --testPathPattern=src --watch",
+    "test:coverage": "jest --testPathPattern=src --coverage",
+    "test:verbose": "jest --testPathPattern=src --verbose",
+    "lint": "eslint src/**/*.js",
+    "build": "echo Build complete",
+    "start": "node src/cli.js --help"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/*.test.js",
+      "!src/__mocks__/**"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": [
+      "text",
+      "html",
+      "json"
+    ],
+    "moduleNameMapper": {
+      "\\.\\.(css|scss)$": "<rootDir>/src/__mocks__/styleMock.js"
+    }
+  },
+  "keywords": [
+    "css",
+    "music",
+    "sonification",
+    "cli",
+    "web"
+  ],
+  "author": "ChaosForge",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^14.0.3",
+    "sass": "^1.97.3",
+    "tone": "^14.8.0"
+  },
+  "devDependencies": {
+    "css-tree": "^3.2.1",
+    "eslint": "^8.0.0",
+    "jest": "^29.0.0",
+    "jsdom": "^28.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/css-symphony.git"
+  }
+}

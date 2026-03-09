@@ -1,0 +1,41 @@
+/* CSS with special selectors */
+
+body {
+  margin: 0 !important;
+}
+
+.nav[data-attribute="test"] {
+  display: flex;
+}
+
+#header .nav::after {
+  content: '';
+}
+
+#main > .container {
+  padding: 20px;
+}
+
+input[type="text"]:focus {
+  border-color: blue;
+}
+
+div ~ p {
+  margin-top: 10px;
+}
+
+#deep .nested .selector .here .finally {
+  color: red;
+}
+
+#id1 #id2 #id3 .class1.class2.class3 div span a {
+  color: purple;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html > body {
+  font-size: 16px;
+}

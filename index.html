@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Symphony - 让网页演奏自己</title>
+    <script src="https://unpkg.com/tone@14.8.49/Tone.js"></script>
+    <script src="https://unpkg.com/css-tree@3.2.1/dist/csstree.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #4ecca3, #39a2d9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1rem;
+        }
+
+        .upload-area {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed #4ecca3;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .upload-area:hover {
+            background: rgba(78, 204, 163, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .upload-area.drag-over {
+            background: rgba(78, 204, 163, 0.2);
+            border-color: #39a2d9;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            font-size: 1.2rem;
+            color: #4ecca3;
+            margin-bottom: 10px;
+        }
+
+        .upload-hint {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        label {
+            color: #a0a0a0;
+            font-size: 0.85rem;
+        }
+
+        select, input[type="range"] {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #4ecca3;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        input[type="range"] {
+            width: 100px;
+            cursor: pointer;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #4ecca3, #39a2d9);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(78, 204, 163, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(78, 204, 163, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+        }
+
+        .status-bar {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-text {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #555;
+        }
+
+        .status-indicator.playing {
+            background: #4ecca3;
+            box-shadow: 0 0 10px #4ecca3;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .rules-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .rules-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .rules-count {
+            font-size: 0.9rem;
+            color: #4ecca3;
+        }
+
+        .rule-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .rule-item.active {
+            background: rgba(78, 204, 163, 0.2);
+            border-left: 3px solid #4ecca3;
+            transform: translateX(5px);
+        }
+
+        .depth-badge {
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.3);
+            font-weight: 600;
+        }
+
+        .selector-text {
+            flex: 1;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+        }
+
+        .pitch-badge {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.3);
+            font-weight: 600;
+        }
+
+        .visualizer {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            height: 24px;
+        }
+
+        .visualizer-bar {
+            width: 4px;
+            background: #4ecca3;
+            border-radius: 2px;
+            animation: none;
+        }
+
+        .visualizer-bar.active {
+            animation: wave 0.5s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 4px; }
+            50% { height: 24px; }
+        }
+
+        .depth-0 { background: rgba(76, 175, 80, 0.3); border-left-color: #4caf50; }
+        .depth-1 { background: rgba(3, 169, 244, 0.3); border-left-color: #03a9f4; }
+        .depth-2 { background: rgba(156, 39, 176, 0.3); border-left-color: #9c27b0; }
+        .depth-3 { background: rgba(233, 30, 99, 0.3); border-left-color: #e91e63; }
+        .depth-4 { background: rgba(244, 67, 54, 0.3); border-left-color: #f44336; }
+        .depth-5 { background: rgba(255, 87, 34, 0.3); border-left-color: #ff5722; }
+
+        .depth-0 .depth-badge { color: #4caf50; }
+        .depth-1 .depth-badge { color: #03a9f4; }
+        .depth-2 .depth-badge { color: #9c27b0; }
+        .depth-3 .depth-badge { color: #e91e63; }
+        .depth-4 .depth-badge { color: #f44336; }
+        .depth-5 .depth-badge { color: #ff5722; }
+
+        .colorblind .depth-0 { background: rgba(255, 194, 57, 0.3); }
+        .colorblind .depth-1 { background: rgba(255, 57, 139, 0.3); }
+        .colorblind .depth-2 { background: rgba(57, 194, 255, 0.3); }
+        .colorblind .depth-3 { background: rgba(194, 57, 255, 0.3); }
+        .colorblind .depth-4 { background: rgba(255, 57, 57, 0.3); }
+        .colorblind .depth-5 { background: rgba(57, 255, 194, 0.3); }
+
+        .colorblind .depth-0 .depth-badge { color: #ffc239; }
+        .colorblind .depth-1 .depth-badge { color: #ff398b; }
+        .colorblind .depth-2 .depth-badge { color: #39c2ff; }
+        .colorblind .depth-3 .depth-badge { color: #c239ff; }
+        .colorblind .depth-3 .depth-badge { color: #ff3939; }
+        .colorblind .depth-5 .depth-badge { color: #39ffc2; }
+
+        #error-message {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid #f44336;
+            color: #ff8a80;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        #error-message.show {
+            display: block;
+        }
+
+        .current-playing {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(78, 204, 163, 0.3);
+        }
+
+        .current-playing h3 {
+            font-size: 0.8rem;
+            color: #a0a0a0;
+            margin-bottom: 5px;
+        }
+
+        .current-playing .current-selector {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: #4ecca3;
+            max-width: 200px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-info {
+            color: #a0a0a0;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .colorblind-toggle {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .colorblind-toggle input {
+            accent-color: #4ecca3;
+        }
+
+        .colorblind-toggle label {
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .controls { flex-direction: column; }
+            .control-group { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CSS Symphony</h1>
+            <p class="subtitle">将 CSS 选择器的嵌套深度转化为音乐节奏</p>
+        </header>
+
+        <div id="error-message"></div>
+
+        <div class="upload-area" id="upload-area">
+            <div class="upload-icon">🎵</div>
+            <div class="upload-text">点击或拖拽 CSS 文件到此处</div>
+            <div class="upload-hint">支持 .css, .scss, .sass 文件</div>
+            <input type="file" id="file-input" accept=".css,.scss,.sass">
+        </div>
+
+        <div class="current-playing" id="current-playing" style="display: none;">
+            <h3>正在播放</h3>
+            <div class="current-selector" id="current-selector"></div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-text">
+                <div class="status-indicator" id="status-indicator"></div>
+                <span id="status-text">准备就绪</span>
+            </div>
+            <div class="file-info" id="file-info"></div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="tempo-min">节奏范围:</label>
+                <span id="tempo-value" style="color: #4ecca3; font-weight: 600;">40-180 BPM</span>
+            </div>
+            <div class="control-group">
+                <label for="pitch-offset">音高偏移:</label>
+                <input type="range" id="pitch-offset" min="-12" max="12" value="0">
+                <span id="pitch-value" style="color: #4ecca3; font-weight: 600;">0</span>
+            </div>
+            <div class="control-group colorblind-toggle">
+                <input type="checkbox" id="colorblind-mode">
+                <label for="colorblind-mode">色盲友好</label>
+            </div>
+            <button class="btn" id="play-btn" disabled>开始演奏</button>
+            <button class="btn btn-secondary" id="stop-btn" disabled>停止</button>
+            <button class="btn btn-secondary" id="download-btn" disabled>下载音频</button>
+        </div>
+
+        <div class="rules-container">
+            <div class="rules-header">
+                <span class="rules-count" id="rules-count">0 个选择器</span>
+            </div>
+            <div id="rules-list">
+                <div style="text-align: center; color: #a0a0a0; padding: 40px;">
+                    上传 CSS 文件以开始演奏
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/parse.js"></script>
+    <script src="src/map.js"></script>
+    <script src="src/compose.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html>
